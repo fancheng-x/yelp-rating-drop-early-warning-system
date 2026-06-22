@@ -32,7 +32,7 @@ The system combines:
    - Business-driven label: future 7-day rating drop ≥ 0.3 stars  
    - Leakage-free feature engineering (29 numeric features)  
    - Dynamic SMOTE for imbalance  
-   - Threshold tuning (optimal = 0.290)  
+   - Threshold tuning (optimal = 0.250)  
    - SHAP model interpretability  
    - Output: model files + `reviews_features_optimized.csv`
 
