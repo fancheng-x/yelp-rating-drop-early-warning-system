@@ -1,0 +1,2 @@
+model,n_features,n_original_features,n_new_features,roc_auc,accuracy,precision,recall,f1_score,optimal_threshold,train_samples,train_samples_balanced,test_samples,smote_applied,smote_sampling_strategy
+Random Forest (Optimized),29,,,0.753492805590974,0.7030231179608772,0.3958109559613319,0.6609865470852018,0.49512932482364796,0.25,60731,61553,15183,True,0.3

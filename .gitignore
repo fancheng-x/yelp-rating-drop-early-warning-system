@@ -1,0 +1,8 @@
+Yelp JSON/
+**/data/raw/
+**/data/processed/
+*.zip
+*.pkl
+.DS_Store
+__pycache__/
+.ipynb_checkpoints/
