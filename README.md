@@ -26,7 +26,7 @@ The system combines:
    - Clean text and timestamps  
    - Compute sentiment (VADER)  
    - Create rolling rating and sentiment features  
-   - Output: `reviews_features.csv`
+   - Output: `data/processed/reviews_features.csv`
 
 2. **Optimized Rating-Drop Model**  
    - Business-driven label: future 7-day rating drop ≥ 0.3 stars  
@@ -34,13 +34,13 @@ The system combines:
    - Dynamic SMOTE for imbalance  
    - Threshold tuning (optimal = 0.250)  
    - SHAP model interpretability  
-   - Output: model files + `reviews_features_optimized.csv`
+   - Output: files in `models/` + `data/processed/reviews_features_optimized.csv`
 
 3. **LLM Root Cause Analysis**  
    - Select negative reviews (stars ≤ 3)  
    - Classify complaints into seven categories  
    - Extract severity and explanations  
-   - Output: `llm_complaint_analysis.csv`
+   - Output: `results/llm_complaint_analysis.csv`
 
 4. **Dashboards and Reporting**  
    - Compute restaurant-level risk metrics  
@@ -94,11 +94,11 @@ results/llm_complaint_analysis.csv
 
 Three Plotly HTML dashboards are generated:
 
-1. `dashboard_overview.html`  
+1. `dashboards/dashboard_overview.html`
    - Trends in average rating and risk score  
-2. `dashboard_alerts.html`  
+2. `dashboards/dashboard_alerts.html`
    - Top high-risk restaurants  
-3. `dashboard_llm_complaints.html`  
+3. `dashboards/dashboard_llm_complaints.html`
    - Complaint and severity distribution from LLM analysis  
 
 A textual summary is saved as `reports/4_dashboard.txt`.
@@ -107,66 +107,70 @@ A textual summary is saved as `reports/4_dashboard.txt`.
 
 ## 6. Repository Structure
 
+All pipeline paths are relative to the repository root. The notebooks locate
+that root automatically when launched from either the root or `notebooks/`.
+
 ```
-project/
-│
+project_yelp_rating_alert_system/
 ├── data/
 │   ├── raw/
 │   └── processed/
-│
 ├── models/
 │   ├── rating_drop_model_optimized.pkl
 │   ├── model_summary_optimized.csv
 │   ├── model_comparison_summary.csv
 │   └── feature_list_optimized.txt
-│
 ├── figures/
 │   ├── model_results_optimized.png
 │   ├── threshold_optimization.png
 │   └── shap_summary_optimized_rf.png
-│
 ├── results/
 │   ├── llm_complaint_analysis.csv
 │   └── priority_reviews.csv
-│
 ├── dashboards/
 │   ├── dashboard_overview.html
 │   ├── dashboard_alerts.html
 │   └── dashboard_llm_complaints.html
-│
 ├── reports/
 │   ├── 1_data prep.txt
 │   ├── 2_optimized model.txt
 │   ├── 3_llm root cause analysis.txt
 │   ├── 4_dashboard.txt
 │   └── final_project report.txt
-│
-├── 1_data_prep.ipynb
-├── 2_model_random_forest_OPTIMIZED.ipynb
-├── 3_llm_root_cause_analysis.ipynb
-├── 4_dashboard_and_report_OPTIMIZED.ipynb
-└── 5_final_project.ipynb
+├── notebooks/
+│   ├── 1_data_prep.ipynb
+│   ├── 2_model_random_forest_OPTIMIZED_new.ipynb
+│   ├── 3_llm_root_cause_analysis.ipynb
+│   ├── 4_dashboard_and_report_OPTIMIZED.ipynb
+│   └── 5_final_project_SIMPLE.ipynb
+├── Yelp JSON/                 # Local source dataset; ignored by Git
+├── README.md
+├── .gitignore
+└── .gitattributes
 ```
 
 ---
 
 ## 7. How to Run the Pipeline
 
+Start Jupyter from the repository root (recommended) or from `notebooks/`.
+Keep the Yelp business and review JSON files in `data/raw/`.
+
 1. **Data Preparation**  
-   Run: `1_data_prep.ipynb`
+   Run: `notebooks/1_data_prep.ipynb`
 
 2. **Model Training**  
-   Run: `2_model_random_forest_OPTIMIZED.ipynb`  
+   Run: `notebooks/2_model_random_forest_OPTIMIZED_new.ipynb`
    Produces optimized model + processed features
 
 3. **LLM Analysis**  
-   Run: `3_llm_root_cause_analysis.ipynb`
+   Run: `notebooks/3_llm_root_cause_analysis.ipynb`
 
 4. **Dashboards & Reporting**  
-   Run: `4_dashboard_and_report_OPTIMIZED.ipynb`
+   Run: `notebooks/4_dashboard_and_report_OPTIMIZED.ipynb`
 
 5. **Full Pipeline**  
-   Run: `5_final_project.ipynb`
+   Run: `notebooks/5_final_project_SIMPLE.ipynb`
 
 ---
 
